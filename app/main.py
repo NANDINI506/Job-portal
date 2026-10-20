@@ -28,6 +28,89 @@ from apscheduler.triggers.cron import CronTrigger
 # Create all tables
 Base.metadata.create_all(bind=engine)
 
+def seed_initial_jobs():
+    db = SessionLocal()
+    try:
+        if db.query(models.Job).count() == 0:
+            sample_jobs = [
+                models.Job(
+                    title="Python / FastAPI Developer",
+                    company="TechSolutions Inc.",
+                    location="Bangalore",
+                    description="We are looking for a skilled Python Developer proficient in FastAPI, SQL database management, and building clean REST APIs. Experience with Docker and microservices architecture is a plus.",
+                    salary=1200000.0,
+                    skills="Python, FastAPI, Docker, PostgreSQL, SQL, REST API, Git",
+                    experience_level="Mid-level",
+                    job_type="Full-time",
+                    remote_policy="Hybrid"
+                ),
+                models.Job(
+                    title="AI & Machine Learning Engineer",
+                    company="NextGen Intelligence",
+                    location="Hyderabad",
+                    description="Join our AI engineering team to build intelligent search and NLP applications. Strong knowledge of Python, ML algorithms, Gemini / OpenAI APIs, and prompt engineering required.",
+                    salary=1500000.0,
+                    skills="Python, Machine Learning, NLP, Gemini API, Deep Learning, Pandas, Scikit-learn",
+                    experience_level="Senior",
+                    job_type="Full-time",
+                    remote_policy="Remote"
+                ),
+                models.Job(
+                    title="Full Stack Web Developer",
+                    company="Innovate Labs",
+                    location="Delhi",
+                    description="Looking for an energetic Full Stack Developer experienced with React, JavaScript, Node.js, and modern responsive design. You will build user-facing features for thousands of active users.",
+                    salary=1000000.0,
+                    skills="React, JavaScript, Node.js, HTML, CSS, Bootstrap, MongoDB",
+                    experience_level="Entry-level",
+                    job_type="Full-time",
+                    remote_policy="On-site"
+                ),
+                models.Job(
+                    title="Data Analyst",
+                    company="DataCorp Global",
+                    location="Mumbai",
+                    description="Analyze complex datasets, create actionable business dashboards, and translate metrics into strategic decisions. Proficiency in Python and SQL is essential.",
+                    salary=850000.0,
+                    skills="Python, SQL, Pandas, NumPy, PowerBI, Excel, Matplotlib",
+                    experience_level="Mid-level",
+                    job_type="Full-time",
+                    remote_policy="Hybrid"
+                ),
+                models.Job(
+                    title="DevOps & Cloud Engineer",
+                    company="CloudScale Systems",
+                    location="Pune",
+                    description="Manage high-availability cloud infrastructure, automate deployment pipelines with CI/CD, and oversee Docker and Kubernetes clusters.",
+                    salary=1400000.0,
+                    skills="Docker, Kubernetes, AWS, Linux, CI/CD, Git, Python",
+                    experience_level="Mid-level",
+                    job_type="Full-time",
+                    remote_policy="Remote"
+                ),
+                models.Job(
+                    title="Frontend React Developer",
+                    company="PixelCraft Studio",
+                    location="Bangalore",
+                    description="Develop modern, interactive frontend interfaces using React.js, Tailwind CSS, and state management tools.",
+                    salary=950000.0,
+                    skills="React, JavaScript, TypeScript, Tailwind CSS, HTML, CSS, Redux",
+                    experience_level="Mid-level",
+                    job_type="Full-time",
+                    remote_policy="Remote"
+                )
+            ]
+            db.bulk_save_objects(sample_jobs)
+            db.commit()
+            print("Successfully seeded initial sample jobs into database!")
+    except Exception as e:
+        print(f"Error seeding sample jobs: {e}")
+        db.rollback()
+    finally:
+        db.close()
+
+seed_initial_jobs()
+
 app = FastAPI()
 
 
