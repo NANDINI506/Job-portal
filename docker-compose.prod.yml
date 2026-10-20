@@ -1,0 +1,44 @@
+version: "3.9"
+
+services:
+  job-portal:
+    build: .
+    container_name: job-portal-app
+    restart: always
+    environment:
+      - DATABASE_URL=${DATABASE_URL:-sqlite:///./jobs.db}
+      - EMAIL_SENDER=${EMAIL_SENDER}
+      - GMAIL_APP_PASSWORD=${GMAIL_APP_PASSWORD}
+      - GEMINI_API_KEY=${GEMINI_API_KEY}
+      - ADZUNA_APP_ID=${ADZUNA_APP_ID}
+      - ADZUNA_APP_KEY=${ADZUNA_APP_KEY}
+      - SECRET_KEY=${SECRET_KEY:-production-secret-key-change-me}
+      - ENVIRONMENT=production
+      - DEBUG=false
+    volumes:
+      - sqlite_data:/app/data
+      - resumes_data:/app/resumes
+    networks:
+      - app-network
+
+  nginx:
+    image: nginx:alpine
+    container_name: job-portal-nginx
+    restart: always
+    ports:
+      - "80:80"
+    volumes:
+      - ./nginx.conf:/etc/nginx/nginx.conf:ro
+      - resumes_data:/app/resumes:ro
+    depends_on:
+      - job-portal
+    networks:
+      - app-network
+
+volumes:
+  sqlite_data:
+  resumes_data:
+
+networks:
+  app-network:
+    driver: bridge

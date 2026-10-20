@@ -47,11 +47,6 @@ RUN python -m nltk.downloader punkt stopwords wordnet
 COPY . .
 
 # ----------------------------
-# Create folder for sentence-transformers models
-# ----------------------------
-RUN mkdir -p /app/models
-
-# ----------------------------
 # Expose port
 # ----------------------------
 EXPOSE 8000
@@ -59,5 +54,5 @@ EXPOSE 8000
 # ----------------------------
 # Run FastAPI
 # ----------------------------
-CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "$PORT"]
+CMD ["sh", "-c", "uvicorn app.main:app --host 0.0.0.0 --port ${PORT:-8000}"]
 

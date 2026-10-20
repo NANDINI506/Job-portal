@@ -13,7 +13,6 @@ beautifulsoup4
 pdfplumber
 python-docx
 spacy
-sentence-transformers
 nltk
 python-dotenv
 apscheduler

@@ -1,0 +1,30 @@
+services:
+  - type: web
+    name: ai-job-portal
+    env: docker
+    dockerfilePath: ./dockerfile
+    plan: starter
+    region: oregon
+    envVars:
+      - key: ENVIRONMENT
+        value: production
+      - key: DEBUG
+        value: "false"
+      - key: DATABASE_URL
+        value: sqlite:///./jobs.db
+      - key: SECRET_KEY
+        generateValue: true
+      - key: EMAIL_SENDER
+        sync: false
+      - key: GMAIL_APP_PASSWORD
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: ADZUNA_APP_ID
+        sync: false
+      - key: ADZUNA_APP_KEY
+        sync: false
+    disk:
+      name: portal-data
+      mountPath: /app/data
+      sizeGB: 1

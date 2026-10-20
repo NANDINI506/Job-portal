@@ -1,6 +1,5 @@
 import spacy
 import re
-from sentence_transformers import SentenceTransformer
 from typing import List, Set, Dict
 import numpy as np
 from pathlib import Path
@@ -14,9 +13,6 @@ except OSError:
     import subprocess
     subprocess.run(["python", "-m", "spacy", "download", "en_core_web_sm"])
     nlp = spacy.load("en_core_web_sm")
-
-# Initialize SBERT model
-model = SentenceTransformer('paraphrase-MiniLM-L6-v2')
 
 # Load predefined skills taxonomy
 SKILLS_FILE = Path(__file__).parent / "data" / "skills_taxonomy.json"
