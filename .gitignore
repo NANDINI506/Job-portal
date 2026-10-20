@@ -71,7 +71,7 @@ target/
 .ipynb_checkpoints
 
 # pyenv
-.python-version
+# .python-version (allowed for Render)
 
 # celery beat schedule file
 celerybeat-schedule
