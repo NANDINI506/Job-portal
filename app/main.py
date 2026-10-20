@@ -41,8 +41,21 @@ os.makedirs(STATIC_DIR, exist_ok=True)
 os.makedirs(RESUMES_DIR, exist_ok=True)
 
 app.mount("/static", StaticFiles(directory=STATIC_DIR), name="static")
-app.mount("/resumes", StaticFiles(directory=RESUMES_DIR), name="resumes")
-templates = Jinja2Templates(directory=TEMPLATES_DIR)
+class CompatJinja2Templates(Jinja2Templates):
+    def TemplateResponse(self, *args, **kwargs):
+        if len(args) >= 2 and isinstance(args[0], str) and isinstance(args[1], dict):
+            name = args[0]
+            context = args[1]
+            request = context.get("request")
+            return super().TemplateResponse(request=request, name=name, context=context, **kwargs)
+        elif len(args) == 1 and isinstance(args[0], str):
+            name = args[0]
+            context = kwargs.get("context", {})
+            request = kwargs.get("request") or context.get("request")
+            return super().TemplateResponse(request=request, name=name, context=context, **kwargs)
+        return super().TemplateResponse(*args, **kwargs)
+
+templates = CompatJinja2Templates(directory=TEMPLATES_DIR)
 
 # User session management
 current_user = None
